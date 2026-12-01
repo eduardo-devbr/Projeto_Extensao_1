@@ -46,6 +46,14 @@
 .form-full textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:9px;outline:none;font:inherit;resize:vertical;min-height:80px}
 .form-full textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,83,45,.1)}
 
+
+.mb10{margin-bottom: 10px;} 
+.flexr{display: flex; flex-direction: row;}
+.flexc{display: flex; flex-direction: column;}
+.nav-venda{padding:10px 14px;border-radius:9px;background:var(--accent-dark)!important;color:#fff!important}
+.w100{width: 100%;}
+
+
 /* log */
 .log-filtro{
     background-color: var(--ink);
@@ -74,16 +82,13 @@
     button:hover{color: var(--soft)}
 }
 
+/* login */
 .form-login{
     *{justify-self: center;}
 }
 .form2{
-    div input, div select{border-radius: 8px; padding: 13px; font-size: 12px; border: 1px rgba(129, 129, 129, 0.2) solid; font-family:'Playfair Display',serif; font-weight: 800;}
+    div label input, div label select{border-radius: 8px; padding: 13px; font-size: 12px; border: 1px rgba(129, 129, 129, 0.2) solid; font-family:'Playfair Display',serif; font-weight: 800;}
 }
-.mb10{margin-bottom: 10px;} 
-.flexr{display: flex; flex-direction: row;}
-.nav-venda{padding:10px 14px;border-radius:9px;background:var(--accent-dark)!important;color:#fff!important}
-.w100{width: 100%;}
 
 /* venda */
 .venda-box{
@@ -91,17 +96,19 @@
     div{width: 110px; height: 110px;}
 }
 .venda-item{
-    img{z-index: 1; width: 100%;} button{position:relative ; z-index: 2; left: 10px; bottom: 100px;}
+    img{z-index: 1; width: 100%;} button{position:relative ; left: 10px; bottom: 100px;}
 }
-.rcmd{width: 300px; height: 150px; border:3px solid rgba(70, 70, 70, 0.5); border-radius: 10px; flex-shrink: 0;
-    h5{margin-top: 10px;}
-    .rcmd-imgs{display: flex; flex-direction: row; img{width: 90px;}; gap: 3px; justify-content: center;}
+.rcmd{width: 300px; height: 150px; border:3px solid rgba(70, 70, 70, 0.5); border-radius: 10px; padding: 6px; 
+    .rcmd-imgs{text-align: center;
+        span{font-weight: 700; font-size: 16px;} 
+        div{display: flex; height: 80%; flex-direction: row; img{width: 90px; cursor: pointer;}; gap: 5px; justify-content: center;} img{width: 100%;} height: 95%;}
+    .rcmd-vazio{text-align: center; margin-top: 10px; span{font-size: 15px;}}
 }
 .busca{
-    position: absolute; display: none; max-height: 160px; background-color: #fff7de; border-radius: 5px; flex-direction: column; overflow-y: auto;
-
-    div{height: 40px; border:1px solid rgba(10, 10, 10, 0.1); align-content: center; font-size: 13px; padding-left: 6px;}; div:hover{background-color: #e0e0e0;}
+    display: none; max-height: 160px; background-color: #fff7de; border-radius: 5px; flex-direction: column; overflow-y: auto; position:absolute; top: 100%; width: 100%;
+    div{height: 40px; align-content: center; font-size: 13px; padding-left: 6px;}; div:hover{background-color: #b9b9b9;}
 }
+
 /* ── Imagem do livro (form) ── */
 .imagem-input{display:flex;align-items:center;gap:18px;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .imagem-input img{width:90px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
@@ -114,6 +121,4 @@
 /* venda: formulário + sugestões lado a lado, sem sobreposição */
 .venda-layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .venda-layout .form-card{flex:1 1 520px;min-width:0}
-.vazio{font-size:14px;font-weight:600;color:var(--muted);margin:0}
 .venda-item img{height:100%;object-fit:cover}
-.rcmd>div{height:100%}
