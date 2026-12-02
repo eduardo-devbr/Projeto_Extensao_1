@@ -5,8 +5,6 @@ import { Link } from 'react-router-dom';
 import holder from '../assets/holder.jpg';
 import { listarLivros, listarClientes } from '../api';
  
-const salvar = () =>{}
- 
 const naoCadastrado = () => {const form = document.getElementById("form"); form.elements.cliente.disabled = form.elements.scliente.checked; if (form.elements.scliente.checked) form.elements.cliente.value = ""}
  
 const Venda = ({conta}) =>{
@@ -34,6 +32,13 @@ const Venda = ({conta}) =>{
       .then(setClientes)
       .catch(() => console.log('Não foi possível carregar os clientes.'));
     }, []);
+
+    const salvar = (e) =>{
+        e.preventDefault();
+        
+        //simulando, terminar com banco
+        alert("Venda registrada!"); setBuscaCliente(""); setBuscaLivro(""); setAdicionados([])
+    }
 
     const livrosFiltrados = () =>{
         let filt = [];

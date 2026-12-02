@@ -14,8 +14,9 @@ const Login = ({setConta, conta}) => {
         console.log(`${user} ${senha}`)
         const c = contas.find((conta) => conta.user === user)
         if (c && c.senha === senha) {
-            if (c.user === 'admin') {setConta({nome: "nomeTeste", tipo:1}); alert("Autenticado! Redirecionando"); navigate("/livros");}
-            if (c.user === 'func') {setConta({nome: "nomeTeste", tipo:2}); alert("Autenticado! Redirecionando"); navigate("/livros");}
+            if (c.user === 'admin') setConta({nome: "nomeTeste", tipo:1})
+            if (c.user === 'func') setConta({nome: "nomeTeste", tipo:2})
+            alert("Autenticado, redirecionando! \nTermine a sessão ao sair da página"); navigate("/livros");
         } else alert("Credenciais invalidas!")
     }
 
