@@ -4,7 +4,7 @@ import Header from '../componentes/Header';
 import { criarLivro } from '../api';
 import ImagemInput from '../componentes/ImagemInput';
 
-const CadastroLivro = () => {
+const CadastroLivro = ({conta}) => {
   const navigate = useNavigate();
   const [form, setForm] = useState({
     titulo: '', autor: '', genero: '', preco: '', quantidade: '',
@@ -27,7 +27,7 @@ const CadastroLivro = () => {
 
   return (
     <>
-      <Header gestao />
+      <Header conta={conta} />
       <main className="page narrow">
         <div className="page-heading">
           <div>

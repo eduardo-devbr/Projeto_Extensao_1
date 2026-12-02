@@ -25,10 +25,10 @@ const acessos = [
 
 //(+) aquisição / (-) venda
 
-const Log = () => {
+const Log = ({conta}) => {
     const [filtro, setFiltro] = useState(1);
 
-    return (<> <Header gestao /> <main className="page"><div className="page-heading"><div><span className="eyebrow">REGISTROS</span><h1>Log</h1><p>Tabela de ultimos 10 registros</p></div></div>
+    return (<> <Header gestao conta={conta} /> <main className="page"><div className="page-heading"><div><span className="eyebrow">REGISTROS</span><h1>Log</h1><p>Tabela de ultimos 10 registros</p></div></div>
     <section className="log-filtro" style={{marginTop: "-15px"}}> <button className='on' id='log-btn' onClick={(e) => { escolherFiltro(e); setFiltro(1); }}>Acessos</button> <button id='log-btn' onClick={(e) => { escolherFiltro(e); setFiltro(2); }}>Vendas</button> <button id='log-btn' onClick={(e) => { escolherFiltro(e); setFiltro(3); }}>Livros</button> </section>
     <section className='panel table-panel'> 
         {filtro === 1 && (<table> <thead> <tr> <th>Operador</th> <th>Hora</th> <th>Data</th> </tr></thead> <tbody> {acessos.map((a) => <tr key={a}> <td>placeholder</td> <td>{a.hora}</td> <td>{a.data}</td></tr>)} </tbody> </table>)}

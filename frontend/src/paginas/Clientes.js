@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Header from '../componentes/Header';
 import { listarClientes } from '../api';
 
-const Clientes = () => {
+const Clientes = ({conta}) => {
   const [clientes, setClientes] = useState([]);
   const [erro, setErro] = useState('');
 
@@ -15,7 +15,7 @@ const Clientes = () => {
 
   return (
     <>
-      <Header />
+      <Header conta={conta}/>
       <main className="page">
         <div className="page-heading">
           <div>

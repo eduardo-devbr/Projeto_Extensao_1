@@ -4,7 +4,7 @@ import Header from '../componentes/Header';
 import { buscarCliente, criarCliente, atualizarCliente } from '../api';
 
 // Serve para cadastrar (/clientes/novo) e editar (/clientes/:id/editar)
-const FormCliente = () => {
+const FormCliente = ({conta}) => {
   const { id } = useParams();
   const editando = Boolean(id);
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ const FormCliente = () => {
   if (!form) {
     return (
       <>
-        <Header />
+        <Header conta={conta} />
         <main className="page narrow"><div className="alert">{mensagem || 'Carregando...'}</div></main>
       </>
     );
@@ -43,7 +43,7 @@ const FormCliente = () => {
 
   return (
     <>
-      <Header />
+      <Header conta={conta} />
       <main className="page narrow">
         <div className="page-heading">
           <div>

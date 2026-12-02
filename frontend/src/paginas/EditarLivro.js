@@ -4,7 +4,7 @@ import Header from '../componentes/Header';
 import { buscarLivro, atualizarLivro } from '../api';
 import ImagemInput from '../componentes/ImagemInput';
 
-const EditarLivro = () => {
+const EditarLivro = ({conta}) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [form, setForm] = useState(null);
@@ -32,7 +32,7 @@ const EditarLivro = () => {
   if (!form) {
     return (
       <>
-        <Header gestao />
+        <Header conta={conta} />
         <main className="page narrow">
           <div className="alert">{mensagem || 'Carregando...'}</div>
         </main>
@@ -59,7 +59,7 @@ const EditarLivro = () => {
 
   return (
     <>
-      <Header gestao />
+      <Header conta={conta} />
       <main className="page narrow">
         <div className="page-heading">
           <div>

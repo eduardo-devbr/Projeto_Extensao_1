@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Header from '../componentes/Header';
 import { listarLivros } from '../api';
 
-const Dashboard = () => {
+const Dashboard = ({conta}) => {
   const [livros, setLivros] = useState([]);
 
   useEffect(() => { listarLivros().then(setLivros).catch(() => {}); }, []);
@@ -14,7 +14,7 @@ const Dashboard = () => {
 
   return (
     <>
-      <Header gestao />
+      <Header conta={conta} />
       <main className="page">
         <div className="page-heading"><div><span className="eyebrow">VISÃO GERAL</span><h1>Dashboard</h1><p>Indicadores calculados a partir do banco SQLite.</p></div><Link className="primary-btn compact" to="/livros/novo">+ Novo livro</Link></div>
         <section className="stats-grid">

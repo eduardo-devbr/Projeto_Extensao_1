@@ -4,7 +4,7 @@ import Livro from '../componentes/Livro';
 import DetalhesLivro from '../componentes/DetalhesLivro';
 import { listarLivros, removerLivro } from '../api';
 
-const Livros = () => {
+const Livros = ({conta}) => {
   const [livros, setLivros] = useState([]);
   const [busca, setBusca] = useState('');
   const [erro, setErro] = useState('');
@@ -34,7 +34,7 @@ const Livros = () => {
 
   return (
     <>
-      <Header />
+      <Header conta={conta}/>
       <main className="page catalog-page">
         <section className="hero">
           <div>

@@ -9,7 +9,7 @@ const salvar = () =>{}
  
 const naoCadastrado = () => {const form = document.getElementById("form"); form.elements.cliente.disabled = form.elements.scliente.checked; if (form.elements.scliente.checked) form.elements.cliente.value = ""}
  
-const Venda = () =>{
+const Venda = ({conta}) =>{
     const [livros, setLivros] = useState([]);
     const [clientes, setClientes] = useState([]);
  
@@ -74,7 +74,7 @@ const Venda = () =>{
  
     return(
     <>
-    <Header />
+    <Header conta={conta}/>
     <main className="page">
         <div className="page-heading">
           <div>
@@ -121,6 +121,7 @@ const Venda = () =>{
                 </div>
             </form>
 
+            {/* Rcmd - recomendações */}
             <Rcmd adicionar={adicionar} campoCliente={buscaCliente} clientes={clientes} livros={livros}/>
         </div>
     </main>
