@@ -67,6 +67,7 @@ const Livros = ({conta}) => {
                   livro={livro}
                   onDelete={handleDelete}
                   onDetalhes={setDetalhes}
+                  conta={conta}
                 />
               ))
             : (

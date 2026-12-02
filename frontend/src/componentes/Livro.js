@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import holder from '../assets/holder.jpg';
 
-const Livro = ({ livro, onDelete, onDetalhes }) => {
+const Livro = ({ livro, onDelete, onDetalhes, conta }) => {
   const estoqueBaixo = Number(livro.quantidade) <= 2;
 
   return (
@@ -23,15 +23,22 @@ const Livro = ({ livro, onDelete, onDetalhes }) => {
           </span>
         </div>
         <div className="livro-acoes">
-          <button className="acao-link detalhes" onClick={() => onDetalhes(livro)}>Detalhes</button>
-          <Link className="acao-link editar" to={`/livros/${livro.id}/editar`}>Editar</Link>
-          {onDelete && (
-            <button className="acao-link excluir" onClick={() => onDelete(livro.id)}>Excluir</button>
+          {Object.keys(conta).length > 0 ? (
+            <>
+              <button className="acao-link detalhes" onClick={() => onDetalhes(livro)}>Detalhes</button>
+              <Link className="acao-link editar" to={`/livros/${livro.id}/editar`}>Editar</Link>
+              {onDelete && (
+                <button className="acao-link excluir" onClick={() => onDelete(livro.id)}>Excluir</button>
+              )}
+            </>
+          ) : (
+            <button className="acao-link detalhes" onClick={() => onDetalhes(livro)}>Detalhes</button>
           )}
         </div>
       </div>
     </article>
   );
 };
+
 
 export default Livro;

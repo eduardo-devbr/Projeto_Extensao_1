@@ -14,6 +14,7 @@ import { useState } from 'react';
 function App() {
   const [conta, setConta] = useState({})
 
+  {/* atualmente todas as páginas precisam do props 'conta' por conta do login mas qualquer coisa pra colocar o header aqui ao invés de todas as páginas*/}
   return (
     <BrowserRouter>
       <Routes>
